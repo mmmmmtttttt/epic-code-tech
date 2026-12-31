@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="محمد طارق الدسوقي — Epic Code Tech. محلل بيانات ومطوّر بايثون في خميس مشيط: لوحات Power BI، أتمتة تقارير، بوتات تيليجرام واستخراج بيانات للفنادق والمطاعم والمنشآت." />
+<link rel="icon" href="data:," />
+<title>Epic Code Tech — محمد طارق الدسوقي | محلل بيانات ومطوّر بايثون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#eef2f4; --surface:#ffffff; --surface2:#e3ebee; --ink:#12222b; --muted:#526873;
+  --line:#cfdde2; --teal:#0b6e6a; --teal-ink:#ffffff; --amber:#b45309; --amber-bg:#fdf0dd;
+  --navy:#0e2a38; --navy-ink:#eaf4f6; --navy-muted:#a9c4cd;
+  --shadow:0 18px 40px rgba(14,42,56,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0a141b; --surface:#12222c; --surface2:#182d39; --ink:#e8f1f4; --muted:#9db4be;
+    --line:#27414e; --teal:#2bb3a3; --teal-ink:#06231f; --amber:#f0a24a; --amber-bg:#33240f;
+    --navy:#0d2531; --navy-ink:#eaf4f6; --navy-muted:#a9c4cd;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;font-size:16.5px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;line-height:1.35;margin:0}
+a{color:inherit}
+button,select{min-height:44px;font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.sec-head{max-width:720px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(26px,4.5vw,38px);font-weight:800}
+.sec-head p{color:var(--muted);margin:10px 0 0;font-size:17px}
+.kicker{color:var(--teal);font-weight:700;font-size:14px;margin:0 0 6px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:10px 20px;max-width:1120px;margin:0 auto}
+.brand{font-family:"Cairo",sans-serif;font-weight:900;font-size:19px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--teal)}
+.nav nav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;
+  padding:8px 12px;border-radius:10px;display:inline-flex;align-items:center;min-height:40px}
+.nav nav a:hover{color:var(--ink);background:var(--surface2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+  padding:10px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid transparent;
+  cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-teal{background:var(--teal);color:var(--teal-ink)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-amber{background:var(--amber);color:#fff}
+@media (prefers-color-scheme: dark){.btn-amber{color:#2a1802}}
+.nav .btn{min-height:42px;padding:6px 16px}
+@media (max-width:760px){.nav nav{display:none}.nav .btn{margin-inline-start:auto}}
+
+/* hero */
+.hero{background:var(--navy);color:var(--navy-ink);padding:64px 0 72px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+@media (max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.hero .loc{color:var(--navy-muted);font-weight:600;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6vw,54px);font-weight:900}
+.hero h1 .role{display:block;color:#5fd3c4;font-size:.62em;font-weight:800;margin-top:6px}
+.hero .lead{color:var(--navy-muted);font-size:18.5px;margin:18px 0 26px;max-width:560px}
+.hero .lead strong{color:var(--navy-ink)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn-ghost{border-color:#33586a;color:var(--navy-ink)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+@media (max-width:880px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border-top:2px solid #2b4f61;padding-top:12px}
+.stat b{font-family:"Cairo",sans-serif;font-size:27px;display:block;line-height:1.2;color:#fff}
+.stat span{color:var(--navy-muted);font-size:14px}
+
+/* dashboard mock */
+.dash{background:#0a1f2a;border:1px solid #26505f;border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.dash-top b{font-family:"Cairo",sans-serif;color:#fff;font-size:16px}
+.dash-top span{font-size:12.5px;color:#8fb3bf;border:1px solid #26505f;padding:2px 10px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#102f3f;border-radius:12px;padding:12px}
+.kpi span{display:block;font-size:12.5px;color:#8fb3bf}
+.kpi b{font-family:"Cairo",sans-serif;color:#fff;font-size:19px}
+.kpi i{font-style:normal;font-size:12px;color:#5fd3c4}
+.chart{margin-top:16px;background:#102f3f;border-radius:12px;padding:16px 16px 10px}
+.chart p{margin:0 0 12px;font-size:13px;color:#8fb3bf;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;direction:ltr}
+.bars div{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#2bb3a3,#166e66)}
+.bars div.hot{background:linear-gradient(180deg,#f0a24a,#b45309)}
+.days{display:flex;gap:8px;margin-top:8px}
+.days span{flex:1;text-align:center;font-size:11.5px;color:#8fb3bf}
+.dash-note{margin:14px 0 0;font-size:13px;color:#8fb3bf;text-align:center}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;
+  display:flex;flex-direction:column}
+.card h3{font-size:20px;font-weight:800}
+.card p{color:var(--muted);margin:10px 0 16px;flex:1}
+.card ul{margin:0 0 18px;padding:0;list-style:none}
+.card ul li{padding:3px 0;color:var(--muted);font-size:15px}
+.card ul li::before{content:"✓ ";color:var(--teal);font-weight:700}
+.price{border-top:1px solid var(--line);padding-top:14px;display:flex;align-items:baseline;gap:8px}
+.price span{color:var(--muted);font-size:14px}
+.price b{font-family:"Cairo",sans-serif;font-size:26px;color:var(--teal)}
+.card.featured{border:2px solid var(--teal)}
+.tag{align-self:flex-start;background:var(--amber-bg);color:var(--amber);font-weight:700;
+  font-size:13px;padding:2px 12px;border-radius:999px;margin-bottom:12px}
+
+/* sectors */
+.sectors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.sectors{grid-template-columns:1fr}}
+.sector{background:var(--navy);color:var(--navy-ink);border-radius:18px;padding:30px}
+.sector h3{font-size:24px;font-weight:800;color:#fff}
+.sector p{color:var(--navy-muted);margin:12px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{border:1px solid #33586a;color:var(--navy-ink);border-radius:999px;
+  padding:4px 14px;font-size:14.5px;font-weight:600}
+.sector .src{margin:18px 0 0;font-size:14.5px;color:#5fd3c4;font-weight:600}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.step::before{counter-increment:step;content:counter(step);
+  font-family:"Cairo",sans-serif;font-weight:900;font-size:30px;color:var(--teal);display:block;line-height:1}
+.step h3{font-size:18px;margin:12px 0 6px}
+.step p{color:var(--muted);margin:0}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media (max-width:760px){.projects{grid-template-columns:1fr}}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.project h3{font-size:19px;font-weight:800}
+.project p{color:var(--muted);margin:8px 0 14px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.stack li{background:var(--surface2);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.project a.play{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;
+  color:var(--teal);font-weight:700;text-decoration:none}
+.project a.play:hover{text-decoration:underline}
+
+/* experience */
+.timeline{max-width:820px}
+.tl{position:relative;padding-inline-start:28px;padding-bottom:30px;border-inline-start:2px solid var(--line)}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;inset-inline-start:-7px;top:8px;width:12px;height:12px;
+  border-radius:50%;background:var(--teal)}
+.tl .when{color:var(--teal);font-weight:700;font-size:14.5px}
+.tl h3{font-size:19px;margin:2px 0 4px}
+.tl p{color:var(--muted);margin:0;max-width:680px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media (max-width:760px){.skills{grid-template-columns:1fr}}
+.skill-group h3{font-size:16px;margin-bottom:10px}
+.skill-group .stack li{font-size:14px;padding:4px 12px}
+
+/* sample builder / contact */
+.contact{background:var(--navy);color:var(--navy-ink);border-radius:22px;padding:clamp(26px,5vw,48px)}
+.contact h2{font-size:clamp(26px,4.5vw,36px);font-weight:900;color:#fff}
+.contact>p{color:var(--navy-muted);max-width:640px;margin:12px 0 28px;font-size:17.5px}
+.builder{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end}
+@media (max-width:820px){.builder{grid-template-columns:1fr}}
+.builder label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px;color:var(--navy-ink)}
+.builder select{width:100%;border-radius:12px;border:1px solid #33586a;background:#0a1f2a;
+  color:var(--navy-ink);padding:10px 14px;font-family:inherit}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding-top:26px;border-top:1px solid #26505f}
+.contact-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;
+  border:1px solid #33586a;border-radius:999px;text-decoration:none;font-weight:600;color:var(--navy-ink)}
+.contact-links a:hover{background:#123140}
+footer{padding:34px 0 44px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.ltr{direction:ltr;unicode-bidi:embed}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">Epic <span>Code</span> Tech</a>
+    <nav aria-label="أقسام الموقع">
+      <a href="#services">الخدمات</a>
+      <a href="#sectors">القطاعات</a>
+      <a href="#projects">الأعمال</a>
+      <a href="#experience">الخبرة</a>
+    </nav>
+    <a class="btn btn-teal" href="https://wa.me/966558971433" target="_blank" rel="noopener">واتساب</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="loc">خميس مشيط، السعودية · يعمل عن بُعد مع منشآت في كل المملكة</p>
+          <h1>محمد طارق الدسوقي
+            <span class="role">محلّل بيانات ومطوّر بايثون</span>
+          </h1>
+          <p class="lead">أحوّل ملفات Excel وأنظمة التشغيل اليومية إلى <strong>لوحات مؤشرات وتقارير تلقائية</strong> تراها الإدارة في دقيقة، بدل ساعات من التجميع اليدوي. خبرة أربع سنوات داخل تشغيل منشآت ضيافة في الرياض، وعمل حر في الأتمتة وتحليل البيانات منذ 2023.</p>
+          <div class="hero-cta">
+            <a class="btn btn-amber" href="#sample">اطلب نموذجاً مجانياً صغيراً</a>
+            <a class="btn btn-ghost" href="#services">شاهد الخدمات والأسعار</a>
+          </div>
+        </div>
+
+        <div class="dash" aria-label="نموذج توضيحي للوحة مؤشرات فندقية">
+          <div class="dash-top"><b>لوحة أداء المنشأة</b><span>نموذج توضيحي</span></div>
+          <div class="kpis">
+            <div class="kpi"><span>نسبة الإشغال</span><b>78%</b> <i>▲</i></div>
+            <div class="kpi"><span>إيراد اليوم</span><b>١٢٫٤ ألف</b> <i>▲</i></div>
+            <div class="kpi"><span>ADR</span><b>٣٢٠ ر.س</b></div>
+            <div class="kpi"><span>RevPAR</span><b>٢٥٠ ر.س</b> <i>▲</i></div>
+          </div>
+          <div class="chart">
+            <p>إيرادات آخر ٧ أيام</p>
+            <div class="bars" aria-hidden="true">
+              <div style="height:45%"></div><div style="height:58%"></div><div style="height:52%"></div>
+              <div style="height:70%"></div><div style="height:96%" class="hot"></div>
+              <div style="height:88%" class="hot"></div><div style="height:64%"></div>
+            </div>
+            <div class="days" aria-hidden="true">
+              <span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span>
+              <span>الأربعاء</span><span>الخميس</span><span>الجمعة</span>
+            </div>
+          </div>
+          <p class="dash-note">هكذا تبدو اللوحة التي أبنيها من بيانات منشأتك الحالية</p>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><b>٤ سنوات</b><span>تحليل بيانات وتشغيل ضيافة في الرياض (2022–2026)</span></div>
+        <div class="stat"><b>نحو ٥٠٪</b><span>تقليل الجهد اليدوي في التقارير بعد أتمتتها</span></div>
+        <div class="stat"><b>نحو ٩٠٪</b><span>تقليل الإدخال اليدوي باستخراج البيانات إلى SQL</span></div>
+        <div class="stat"><b>منذ 2023</b><span>عمل حر في الأتمتة والبوتات وتحليل البيانات</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الخدمات والأسعار</p>
+        <h2>خدمات بأسعار ثابتة تبدأ منها، بدون مفاجآت</h2>
+        <p>كل خدمة تبدأ بنموذج مجاني صغير من بياناتك، ترى النتيجة بنفسك قبل أي التزام، ثم نتفق على السعر النهائي حسب حجم العمل.</p>
+      </div>
+      <div class="cards">
+        <article class="card featured">
+          <span class="tag">خدمة أساسية للمنشآت</span>
+          <h3>لوحات مؤشرات Power BI</h3>
+          <p>لوحة واحدة تجمع المبيعات والإشغال والأداء اليومي، تُحدَّث من ملفاتك الحالية وتُقرأ في دقيقة.</p>
+          <ul><li>مؤشرات يومية وشهرية ومقارنات فروع</li><li>ربط بملفات Excel أو قواعد SQL</li><li>شرح مبسط لفريقك على استخدامها</li></ul>
+          <div class="price"><span>تبدأ من</span><b>٥٠٠ ر.س</b></div>
+        </article>
+        <article class="card">
+          <h3>أتمتة التقارير ببايثون</h3>
+          <p>تقارير كانت تأخذ ساعات من التجميع اليدوي تصبح جاهزة تلقائياً في وقتها كل يوم أو أسبوع.</p>
+          <ul><li>تجميع وتنظيف البيانات تلقائياً</li><li>إرسال مجدول للإدارة</li><li>تقليل الأخطاء اليدوية</li></ul>
+          <div class="price"><span>تبدأ من</span><b>٦٠٠ ر.س</b></div>
+        </article>
+        <article class="card">
+          <h3>بوتات تيليجرام</h3>
+          <p>تقرير يومي يصل إدارة منشأتك على تيليجرام، وتنبيهات فورية عند الحجوزات أو الطلبات أو أي حدث مهم.</p>
+          <ul><li>تقرير أداء يومي تلقائي</li><li>تنبيهات لحظية مخصصة</li><li>استعلامات سريعة بأزرار بسيطة</li></ul>
+          <div class="price"><span>تبدأ من</span><b>٥٠٠ ر.س</b></div>
+        </article>
+        <article class="card">
+          <h3>استخراج وتنظيف البيانات</h3>
+          <p>استخراج بيانات من المواقع والأنظمة وتحويلها إلى جداول نظيفة جاهزة للتحليل أو الإدخال في نظامك.</p>
+          <ul><li>مراقبة أسعار المنافسين</li><li>تحويل البيانات إلى SQL أو Excel</li><li>تنظيف وتوحيد البيانات المكررة</li></ul>
+          <div class="price"><span>تبدأ من</span><b>٤٠٠ ر.س</b></div>
+        </article>
+        <article class="card">
+          <h3>Excel متقدم</h3>
+          <p>ملفات Excel ذكية بمعادلات وجداول محورية ولوحات متابعة، بدل الملفات المبعثرة التي يصعب تحديثها.</p>
+          <ul><li>لوحات متابعة داخل Excel</li><li>معادلات وقوالب إدخال آمنة</li><li>تقارير جاهزة للطباعة والمشاركة</li></ul>
+          <div class="price"><span>تبدأ من</span><b>٣٠٠ ر.س</b></div>
+        </article>
+        <article class="card">
+          <span class="tag">بدون التزام</span>
+          <h3>النموذج المجاني</h3>
+          <p>أرسل لي ملفاً واحداً من بياناتك الحالية، وأرجع لك نموذجاً صغيراً يوضح شكل النتيجة قبل أن تدفع ريالاً واحداً.</p>
+          <ul><li>من بياناتك الفعلية لا أمثلة جاهزة</li><li>نتيجة تراها وتقيّمها بنفسك</li><li>قرارك بعدها بلا أي ضغط</li></ul>
+          <div class="price"><span>السعر</span><b>مجاني</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectors -->
+  <section id="sectors" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">قطاعات أعمل معها</p>
+        <h2>أفهم لغة منشأتك، لا الأرقام فقط</h2>
+      </div>
+      <div class="sectors">
+        <article class="sector">
+          <h3>الفنادق والشقق المخدومة</h3>
+          <p>أربع سنوات داخل تشغيل منشأة ضيافة في الرياض علّمتني ما تحتاجه الإدارة كل صباح: أين الإشغال؟ كم الإيراد؟ وأي قناة حجز تربح فعلاً؟</p>
+          <ul class="chips">
+            <li>نسبة الإشغال</li><li>الإيرادات اليومية</li><li>ADR</li><li>RevPAR</li>
+            <li>قنوات الحجز</li><li>مقارنة الفروع</li>
+          </ul>
+          <p class="src">أعمل من مخرجات نظام نزيل وملفات Excel التي تستخدمها حالياً</p>
+        </article>
+        <article class="sector">
+          <h3>المطاعم والكافيهات</h3>
+          <p>لوحة تجيب عن أسئلة المبيعات اليومية: ما الصنف الذي يربح؟ أي فرع يتقدم؟ ومتى ساعة الذروة التي تحتاج طاقماً إضافياً؟</p>
+          <ul class="chips">
+            <li>المبيعات اليومية</li><li>الأصناف الأكثر مبيعاً</li><li>مقارنة الفروع</li>
+            <li>ساعات الذروة</li><li>متوسط الفاتورة</li>
+          </ul>
+          <p class="src">تُبنى من ملف تصدير نقاط البيع أو Excel الحالي لديك</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">كيف نبدأ؟</p>
+        <h2>ثلاث خطوات، أولها مجانية</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>أرسل ملفاً واحداً</h3><p>ملف Excel أو تصدير من نظامك الحالي، كما هو، بدون أي تجهيز من طرفك.</p></div>
+        <div class="step"><h3>استلم النموذج المجاني</h3><p>أبني لك نموذجاً صغيراً من بياناتك الفعلية يوضح شكل اللوحة أو التقرير النهائي.</p></div>
+        <div class="step"><h3>قرر بلا التزام</h3><p>إن أعجبتك النتيجة نتفق على السعر الثابت ونكمل، وإن لم تعجبك لا تدفع شيئاً.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">أعمال ومشاريع</p>
+        <h2>مشاريع بنيتها وشغّلتها فعلياً</h2>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <h3>تحليل المصروفات</h3>
+          <p>تحليل بيانات مصروفات ببايثون وعرضها في لوحة Power BI توضح أنماط الصرف وأكبر بنوده عبر الزمن.</p>
+          <ul class="stack"><li>Python</li><li>Pandas</li><li>Power BI</li></ul>
+        </article>
+        <article class="project">
+          <h3>أتمتة عبر Binance API</h3>
+          <p>ربط برمجي بواجهة Binance API لجلب بيانات السوق ومعالجتها تلقائياً بدل المتابعة اليدوية.</p>
+          <ul class="stack"><li>Python</li><li>REST API</li><li>أتمتة</li></ul>
+        </article>
+        <article class="project">
+          <h3>بوت تقارير تيليجرام</h3>
+          <p>بوت يرسل تقارير دورية تلقائياً إلى الإدارة على تيليجرام، بنفس فكرة التقرير اليومي الذي أعرضه على المنشآت.</p>
+          <ul class="stack"><li>Python</li><li>Telegram Bot</li><li>تقارير مجدولة</li></ul>
+        </article>
+        <article class="project">
+          <h3>التنبؤ بأسعار السيارات</h3>
+          <p>نموذج تعلم آلي للتنبؤ بأسعار السيارات من بيانات مواصفاتها، بعد تنظيف البيانات وتحليلها.</p>
+          <ul class="stack"><li>Python</li><li>Machine Learning</li><li>تحليل بيانات</li></ul>
+        </article>
+        <article class="project">
+          <h3>تطبيق TechUtils على أندرويد</h3>
+          <p>تطبيق أدوات تقنية منشور فعلياً على متجر Google Play، بنيته ونشرته بنفسي من الفكرة إلى الإطلاق.</p>
+          <ul class="stack"><li>Android</li><li>Google Play</li></ul>
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.Medo.techUtils" target="_blank" rel="noopener">شاهد التطبيق على Google Play ←</a>
+        </article>
+        <article class="project">
+          <h3>تقارير تشغيل ضيافة يومية</h3>
+          <p>في عملي بمنشأة ضيافة بالرياض بنيت تقارير المبيعات والأداء اليومية للإدارة وأتمتتها، فانخفض الجهد اليدوي بنحو النصف.</p>
+          <ul class="stack"><li>Excel متقدم</li><li>Power BI</li><li>أتمتة تقارير</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">الخبرة والمؤهلات</p>
+        <h2>مسار مهني واضح، بلا مبالغة</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl">
+          <span class="when">يونيو 2022 – يونيو 2026 · الرياض</span>
+          <h3>محلّل بيانات ومنسّق عمليات — ريوف للشقق المخدومة الجديدة</h3>
+          <p>بناء تقارير المبيعات والأداء اليومية للإدارة وأتمتتها، ما قلّل الجهد اليدوي في إعداد التقارير بنحو ٥٠٪.</p>
+        </div>
+        <div class="tl">
+          <span class="when">منذ مارس 2023</span>
+          <h3>عمل حر — Epic Code Tech</h3>
+          <p>أتمتة ببايثون واستخراج بيانات من الويب إلى قواعد SQL قلّل الإدخال اليدوي بنحو ٩٠٪، إضافة إلى بوتات تيليجرام ولوحات مؤشرات.</p>
+        </div>
+        <div class="tl">
+          <span class="when">2026</span>
+          <h3>شهادات مهنية</h3>
+          <p>Cisco Data Analytics Essentials، وشهادة الذكاء الاصطناعي التوليدي من Microsoft وLinkedIn.</p>
+        </div>
+        <div class="tl">
+          <span class="when">2019</span>
+          <h3>دبلوم تقنية المعلومات</h3>
+          <p>جامعة السودان للعلوم والتكنولوجيا. العربية لغتي الأم، والإنجليزية بمستوى أساسي.</p>
+        </div>
+      </div>
+
+      <div class="skills">
+        <div class="skill-group">
+          <h3>تحليل البيانات</h3>
+          <ul class="stack"><li>Power BI</li><li>Excel متقدم</li><li>SQL</li><li>PostgreSQL</li><li>MySQL</li><li>لوحات KPI</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>البرمجة والأتمتة</h3>
+          <ul class="stack"><li>Python</li><li>Pandas</li><li>ETL</li><li>REST APIs</li><li>استخراج بيانات الويب</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>البوتات والتطبيقات</h3>
+          <ul class="stack"><li>بوتات تيليجرام</li><li>تقارير تلقائية</li><li>Android</li><li>Google Play</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample / contact -->
+  <section id="sample" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <h2>جرّب النموذج المجاني أولاً</h2>
+        <p>اختر الخدمة ونوع منشأتك، وسأفتح لك محادثة واتساب برسالة جاهزة. أرسل ملفاً واحداً من بياناتك، واستلم نموذجاً صغيراً من بياناتك الفعلية قبل أي التزام.</p>
+        <form class="builder" id="waForm">
+          <div>
+            <label for="service">الخدمة التي تهمك</label>
+            <select id="service">
+              <option>لوحة مؤشرات Power BI</option>
+              <option>أتمتة تقارير ببايثون</option>
+              <option>بوت تيليجرام للتقارير والتنبيهات</option>
+              <option>استخراج وتنظيف بيانات</option>
+              <option>Excel متقدم</option>
+            </select>
+          </div>
+          <div>
+            <label for="sector">نوع المنشأة</label>
+            <select id="sector">
+              <option>فندق / شقق مخدومة</option>
+              <option>مطعم / كافيه</option>
+              <option>متجر / تجزئة</option>
+              <option>شركة / مكتب</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <button class="btn btn-amber" type="submit">ابدأ عبر واتساب</button>
+        </form>
+        <div class="contact-links">
+          <a href="https://wa.me/966558971433" target="_blank" rel="noopener">واتساب: <span class="ltr">+966 55 897 1433</span></a>
+          <a href="mailto:Mohammedtarig820@gmail.com">البريد: <span class="ltr">Mohammedtarig820@gmail.com</span></a>
+          <a href="https://www.linkedin.com/in/mohammed-tarig-eldesogi/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/mmmmmtttttt" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong>Epic Code Tech</strong> — محمد طارق الدسوقي، خميس مشيط، السعودية</span>
+    <span>محلّل بيانات ومطوّر بايثون · لوحات مؤشرات وأتمتة وبوتات</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('waForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var service = document.getElementById('service').value;
+  var sector = document.getElementById('sector').value;
+  var text = 'السلام عليكم محمد، معك منشأة (' + sector + '). '
+    + 'مهتم بخدمة: ' + service + '. '
+    + 'أرغب في النموذج المجاني الصغير من بياناتنا قبل أي التزام.';
+  window.open('https://wa.me/966558971433?text=' + encodeURIComponent(text), '_blank');
+});
+</script>
+</body>
+</html>
